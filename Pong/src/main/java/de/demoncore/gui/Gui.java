@@ -43,7 +43,7 @@ public class Gui {
 		frame.getContentPane().setMaximumSize(d);
 		
 		frame.setLocationRelativeTo(null);
-		
+
 		KeyHandler k = new KeyHandler(spiellogik);
 		frame.addKeyListener(k);
 		frame.addMouseListener(k);

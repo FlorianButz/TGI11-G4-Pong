@@ -11,6 +11,7 @@ import de.demoncore.actions.KeyHandler;
 import de.demoncore.game.GameObject;
 import de.demoncore.game.SceneManager;
 import de.demoncore.game.Settings;
+import de.demoncore.rendering.Draw;
 import de.demoncore.utils.Logger;
 import de.demoncore.utils.Vector3;
 
@@ -103,11 +104,11 @@ public class GUIObject extends GameObject {
 	private boolean isDown = false;
 
 	public void MouseDown(MouseEvent e) {
-		if(CheckIntersection(e.getX(), e.getY())) {
+		if(CheckIntersection((int)Draw.GetMousePos().x, (int)Draw.GetMousePos().y)) {
 			
 			for(GameObject o : SceneManager.getActiveScene().getSceneObjects()) {
 				if(o instanceof GUIObject) {
-					if(((GUIObject)o).CheckIntersection(e.getX(), e.getY())) {
+					if(((GUIObject)o).CheckIntersection((int)Draw.GetMousePos().x, (int)Draw.GetMousePos().y)) {
 						if(SceneManager.getActiveScene().getSceneObjects().indexOf(this) < SceneManager.getActiveScene().getSceneObjects().indexOf(o))
 							if(o.enableRendering) return;
 					}
@@ -232,14 +233,14 @@ public class GUIObject extends GameObject {
 
 	void CheckHover() {
 		if(CheckIntersection(
-				(int)(MouseInfo.getPointerInfo().getLocation().getX() - Gui.GetScreenLocation().x),
-				(int)(MouseInfo.getPointerInfo().getLocation().getY()  - Gui.GetScreenLocation().y))) {
+				(int)(Draw.GetMousePos().x),
+				(int)(Draw.GetMousePos().y))) {
 			
 			for(GameObject o : SceneManager.getActiveScene().getSceneObjects()) {
 				if(o instanceof GUIObject) {
 					if(((GUIObject)o).CheckIntersection(
-							(int)MouseInfo.getPointerInfo().getLocation().getX(),
-							(int)MouseInfo.getPointerInfo().getLocation().getY())) {
+							(int)Draw.GetMousePos().x,
+							(int)Draw.GetMousePos().y)) {
 						
 						if(SceneManager.getActiveScene().getSceneObjects().indexOf(this) < SceneManager.getActiveScene().getSceneObjects().indexOf(o)) {
 							if(o.enableRendering) {

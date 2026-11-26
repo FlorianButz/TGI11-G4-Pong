@@ -1,17 +1,9 @@
 package de.demoncore.rendering;
 
-import java.awt.BasicStroke;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.MouseInfo;
-import java.awt.Rectangle;
-import java.awt.RenderingHints;
-import java.awt.Shape;
+import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.util.ArrayList;
-
-import javax.swing.JPanel;
+import javax.swing.*;
 
 import de.demoncore.game.GameLogic;
 import de.demoncore.game.GameObject;
@@ -42,9 +34,12 @@ public class Draw extends JPanel {
 
 	public static float screenScale = 1f;
 	public static float screenSize = 1f;
-	
+
+	private static JPanel _instance;
+
 	public Draw() {
 		lastTime = System.currentTimeMillis();
+		_instance = this;
 	}
 	
 	public void paintComponent(Graphics g) {
@@ -343,12 +338,12 @@ public class Draw extends JPanel {
 		
 		// Mauszeiger anzeigen
 		g2d.setColor(new Color(1, 1, 1, GameMath.clamp(mouseAlpha, 0, 1)));
-		g2d.fillOval((int)(GetMousePos().x  - Gui.GetScreenLocation().x),
-						(int)(GetMousePos().y - Gui.GetScreenLocation().y),
+		g2d.fillOval((int)(GetMousePos().x),
+						(int)(GetMousePos().y),
 						11, 11);
 		g2d.setColor(new Color(0, 0, 0, GameMath.clamp(mouseAlpha, 0, 1)));
-		g2d.fillOval((int)(GetMousePos().x  - Gui.GetScreenLocation().x + 3),
-						(int)(GetMousePos().y  - Gui.GetScreenLocation().y + 3),
+		g2d.fillOval((int)(GetMousePos().x + 3),
+						(int)(GetMousePos().y + 3),
 						5, 5);
 
 		mouseLastPosition = GetMousePos();
@@ -367,8 +362,11 @@ public class Draw extends JPanel {
 	}
 	
 	public static Vector3 GetMousePos() {
+		Point p = MouseInfo.getPointerInfo().getLocation();
+		SwingUtilities.convertPointFromScreen(p, _instance);
+
 		return new Vector3(
-				(((float)MouseInfo.getPointerInfo().getLocation().getX())),
-				(((float)MouseInfo.getPointerInfo().getLocation().getY())));
+				(((float)p.getX())),
+				(((float)p.getY())));
 	}
 }
