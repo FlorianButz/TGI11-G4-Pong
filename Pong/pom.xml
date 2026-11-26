@@ -7,6 +7,7 @@
   <properties>
 	<lwjgl.version>3.3.3</lwjgl.version>
 	<lwjgl.natives>natives-windows</lwjgl.natives>
+  	<lwjgl.natives>natives-macos-arm64</lwjgl.natives>
 </properties>
 
 <dependencyManagement>
@@ -55,4 +56,16 @@
     	<version>1.0.1</version>
 	</dependency>
 </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
